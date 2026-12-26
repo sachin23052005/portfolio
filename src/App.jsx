@@ -9,6 +9,7 @@ import Learning from "./components/Learning";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import useTheme from "./hooks/useTheme";
+import useLeetCodeStats from "./hooks/useLeetCodeStats";
 import {
   profile,
   heroStats,
@@ -23,17 +24,35 @@ import {
 
 export default function App() {
   const { theme, toggle } = useTheme();
+  const {
+    stats: liveLeetcode,
+    badges: leetcodeBadges,
+    activeBadge: activeLeetcodeBadge,
+    status: leetcodeStatus,
+    updatedAt: leetcodeUpdatedAt,
+    refresh: refreshLeetcode,
+  } = useLeetCodeStats(leetcode);
+  const currentHeroStats = heroStats.map((stat) =>
+    stat.label === "LeetCode problems"
+      ? { ...stat, value: String(liveLeetcode.solved) }
+      : stat,
+  );
 
   return (
     <>
       <Navbar name={profile.name} theme={theme} onToggleTheme={toggle} />
       <main id="main">
-        <Hero profile={profile} stats={heroStats} />
+        <Hero profile={profile} stats={currentHeroStats} />
         <About about={about} />
         <Skills groups={skillGroups} />
         <Projects projects={projects} />
         <Achievements
-          leetcode={leetcode}
+          leetcode={liveLeetcode}
+          leetcodeBadges={leetcodeBadges}
+          activeLeetcodeBadge={activeLeetcodeBadge}
+          leetcodeStatus={leetcodeStatus}
+          leetcodeUpdatedAt={leetcodeUpdatedAt}
+          onRefreshLeetcode={refreshLeetcode}
           achievements={achievements}
           leetcodeUrl={profile.links.leetcode}
         />

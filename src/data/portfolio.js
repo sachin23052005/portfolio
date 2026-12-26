@@ -3,11 +3,11 @@
 
 export const profile = {
   name: "Sachin Prasad",
-  headline: "Software Engineer | Backend Developer | AI/ML Enthusiast",
+  headline: "Software Engineer | Backend & AI Systems",
   location: "Pune, Maharashtra, India",
   email: "sachinprasad977@gmail.com",
   intro:
-    "Computer Engineering student at VIT Pune. I build backend systems, data pipelines and machine learning models, and I enjoy solving problems with data structures and algorithms.",
+    "Computer Engineering student at VIT Pune, building backend and AI systems grounded in real engineering problems. Recently, I built GraphWeave, a hybrid GraphRAG tool that answers questions about codebases with source-level evidence.",
   photo: "/profile.png", // Replace public/profile.png to change the photo.
   resume: "/Sachin_Prasad_Resume.pdf", // Replace public/Sachin_Prasad_Resume.pdf to update.
   links: {
@@ -18,16 +18,17 @@ export const profile = {
 };
 
 export const heroStats = [
-  { value: "8.58", label: "CGPA" },
-  { value: "201", label: "LeetCode problems" },
+  { value: "8.71", label: "CGPA" },
+  { value: "259", label: "LeetCode problems" },
   { value: "1500", label: "Peak contest rating" },
   { value: "IEEE", label: "Published paper" },
 ];
 
 export const about = {
   paragraphs: [
-    "I'm a Computer Engineering student at Vishwakarma Institute of Technology, Pune, with a CGPA of 8.58/10. My work so far spans three areas: data engineering, systems programming and deep learning.",
-    "I've built a PySpark and PostgreSQL pipeline for payment transactions, a mini operating system simulator in C++, and a diffusion-based model that separates heart and lung sounds. I have also published a research paper at an IEEE conference.",
+    "I'm a Computer Engineering student at Vishwakarma Institute of Technology, Pune, with a CGPA of 8.71/10. I enjoy working across backend engineering, data systems and applied AI—especially when the problem calls for understanding how the pieces fit together.",
+    "My projects include a PySpark and PostgreSQL transaction pipeline, a C++ operating system simulator, and a diffusion-based model for separating heart and lung sounds. I have also published research at an IEEE conference.",
+    "Most recently, I built GraphWeave: a codebase Q&A system that combines AST-derived dependency graphs with semantic retrieval. Its hybrid pipeline scored 77/80 on a 16-question Flask evaluation, compared with 69/80 for semantic retrieval and 38/80 for graph retrieval.",
   ],
   interests: [
     "Software Engineer (SDE)",
@@ -42,7 +43,7 @@ export const skillGroups = [
   { title: "Programming", items: ["C", "C++", "Python", "Java", "JavaScript"] },
   {
     title: "Web & Backend",
-    items: ["HTML", "CSS", "React.js", "Node.js", "Express.js", "Flask", "REST APIs"],
+    items: ["HTML", "CSS", "React.js", "Node.js", "Express.js", "Flask", "FastAPI", "REST APIs"],
   },
   { title: "Databases", items: ["SQL", "PostgreSQL", "MongoDB"] },
   {
@@ -54,6 +55,7 @@ export const skillGroups = [
       "Embeddings",
       "Semantic Search",
       "RAG",
+      "GraphRAG",
       "Vector Databases",
       "LoRA/QLoRA",
       "AI Agents",
@@ -68,13 +70,55 @@ export const skillGroups = [
   },
   {
     title: "Tools",
-    items: ["Git", "GitHub", "Docker", "VS Code", "GCC", "Apache Spark", "PySpark"],
+    items: [
+      "Git",
+      "GitHub",
+      "Docker",
+      "VS Code",
+      "GCC",
+      "Apache Spark",
+      "PySpark",
+      "Tree-sitter",
+      "NetworkX",
+      "ChromaDB",
+    ],
   },
 ];
 
 export const projects = [
   {
+    title: "GraphWeave — Hybrid GraphRAG for Codebase Comprehension",
+    category: "AI systems · Developer tooling",
+    visual: "graph",
+    featured: true,
+    outcome: {
+      value: "77/80",
+      label: "Flask evaluation · 16 questions",
+      detail: "vs. 69/80 semantic · 38/80 graph",
+    },
+    pipeline: ["GitHub repository", "Code + call graph", "Grounded answers"],
+    description:
+      "Ask natural-language questions about a GitHub repository and get answers grounded in source files and code relationships. GraphWeave clones a repository, indexes it with a chosen pipeline, then returns LLM-generated answers with citations.",
+    tech: [
+      "Python",
+      "FastAPI",
+      "Tree-sitter",
+      "NetworkX",
+      "ChromaDB",
+      "OpenAI / OpenRouter",
+    ],
+    highlights: [
+      "Built a complete repository-to-answer workflow: clone a GitHub repository, index it, and query it through a web app or CLI.",
+      "Parsed Python and JavaScript into AST-backed graphs of files, classes, functions, imports, and call relationships; traversed call paths for dependency and impact questions.",
+      "Combined graph paths with ChromaDB semantic retrieval so the hybrid pipeline can use both structural context and relevant source snippets.",
+      "Compared the three retrieval strategies on 16 Flask questions: hybrid scored 77/80, semantic scored 69/80, and graph scored 38/80.",
+    ],
+    github: "https://github.com/sachin23052005/GraphWeave",
+  },
+  {
     title: "Payment Transaction Data Engineering & Analytics Pipeline",
+    category: "Data engineering",
+    visual: "transactions",
     description:
       "An end-to-end data engineering pipeline that ingests, validates, transforms and deduplicates around 1M payment transactions, then loads 994K+ processed records into PostgreSQL for analytical querying.",
     tech: ["Python", "PySpark", "Apache Spark", "PostgreSQL", "SQL", "Docker", "PyTest", "Git"],
@@ -89,6 +133,8 @@ export const projects = [
   },
   {
     title: "Operating System Simulation — Phase I & Phase II",
+    category: "Systems programming",
+    visual: "memory",
     description:
       "A mini operating system simulator written in C++ covering job loading, instruction execution, memory management, paging and interrupt handling.",
     tech: ["C++", "Operating Systems", "Memory Management", "Paging"],
@@ -102,6 +148,8 @@ export const projects = [
   },
   {
     title: "Biomedical Sound Separation Using Diffusion Models",
+    category: "Applied AI · Audio",
+    visual: "audio",
     description:
       "A deep learning system that uses conditional diffusion networks to separate mixed biomedical audio into heart and lung sounds.",
     tech: ["Python", "PyTorch", "Librosa", "Torchaudio", "Deep Learning"],
@@ -117,13 +165,47 @@ export const projects = [
 ];
 
 export const leetcode = {
-  solved: 201,
-  easy: 87,
-  medium: 98,
-  hard: 16,
+  solved: 259,
+  easy: 101,
+  medium: 128,
+  hard: 30,
+  currentRating: 1352,
   peakRating: 1500,
-  submissionsPastYear: 394,
+  acceptedSubmissions: 302,
+  badges: [
+    {
+      id: "11026066",
+      displayName: "100 Days Badge 2026",
+      icon: "https://assets.leetcode.com/static_assets/others/100_1080_1080.png",
+      creationDate: "2026-11-22",
+    },
+    {
+      id: "10869968",
+      displayName: "50 Days Badge 2026",
+      icon: "https://assets.leetcode.com/static_assets/others/50_1080_1080.png",
+      creationDate: "2026-10-03",
+    },
+    {
+      id: "11064812",
+      displayName: "Nov LeetCoding Challenge",
+      icon: "https://leetcode.com/static/images/badges/dcc-2026-11.png",
+      creationDate: "2026-11-30",
+    },
+    {
+      id: "10949080",
+      displayName: "Oct LeetCoding Challenge",
+      icon: "https://leetcode.com/static/images/badges/dcc-2026-10.png",
+      creationDate: "2026-10-31",
+    },
+  ],
+  activeBadge: {
+    displayName: "100 Days Badge 2026",
+    icon: "https://assets.leetcode.com/static_assets/others/100_1080_1080.png",
+    creationDate: "2026-11-22",
+  },
 };
+
+export const leetcodeUsername = "BitByBitSachin";
 
 export const achievements = {
   ieee: {
@@ -142,7 +224,7 @@ export const education = {
   school: "Vishwakarma Institute of Technology",
   city: "Pune, Maharashtra",
   degree: "Bachelor of Technology in Computer Engineering",
-  cgpa: "8.58 / 10",
+  cgpa: "8.71 / 10",
   period: "2023 – 2027", // Resume lists "2023 – Present"; 2027 is the expected graduation year.
 };
 

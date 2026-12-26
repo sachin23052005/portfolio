@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-// Light is the default. Dark is only used when the visitor explicitly toggles it.
+// Dark is the default; a saved light preference overrides it.
 export default function useTheme() {
   const [theme, setTheme] = useState(() =>
     typeof document !== "undefined" && document.documentElement.classList.contains("dark")
@@ -11,9 +11,9 @@ export default function useTheme() {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#fbfbfd");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#f6f4ef");
     try {
-      localStorage.setItem("theme", theme);
+      localStorage.setItem("portfolio-theme-v2", theme);
     } catch {
       /* storage unavailable — ignore */
     }

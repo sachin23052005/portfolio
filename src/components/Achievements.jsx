@@ -2,13 +2,30 @@ import { Award, ArrowUpRight, FileText } from "lucide-react";
 import Section, { Reveal } from "./Section";
 import LeetCodeStats from "./LeetCodeStats";
 
-export default function Achievements({ leetcode, achievements, leetcodeUrl }) {
+export default function Achievements({
+  leetcode,
+  leetcodeBadges,
+  activeLeetcodeBadge,
+  leetcodeStatus,
+  leetcodeUpdatedAt,
+  onRefreshLeetcode,
+  achievements,
+  leetcodeUrl,
+}) {
   const { ieee, certification } = achievements;
 
   return (
     <Section id="achievements" eyebrow="Achievements" title="Problem solving and publications." tone="subtle">
       <div className="space-y-6">
-        <LeetCodeStats stats={leetcode} profileUrl={leetcodeUrl} />
+        <LeetCodeStats
+          stats={leetcode}
+          badges={leetcodeBadges}
+          activeBadge={activeLeetcodeBadge}
+          profileUrl={leetcodeUrl}
+          status={leetcodeStatus}
+          updatedAt={leetcodeUpdatedAt}
+          onRefresh={onRefreshLeetcode}
+        />
 
         <div className="grid gap-6 md:grid-cols-2">
           <Reveal className="flex flex-col rounded-2xl border border-line bg-surface p-6 sm:p-9">

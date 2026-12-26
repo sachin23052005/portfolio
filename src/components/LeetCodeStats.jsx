@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, RefreshCw } from "lucide-react";
 import { LeetcodeIcon } from "./BrandIcons";
 import { Reveal } from "./Section";
 
@@ -12,7 +12,15 @@ const TIERS = [
   { key: "hard", label: "Hard", color: "#d1495b" },
 ];
 
-export default function LeetCodeStats({ stats, profileUrl }) {
+export default function LeetCodeStats({
+  stats,
+  badges = [],
+  activeBadge,
+  profileUrl,
+  status,
+  updatedAt,
+  onRefresh,
+}) {
   const total = stats.easy + stats.medium + stats.hard;
   const gap = 4; // visual gap between ring segments, in px of circumference
   let offset = 0;
@@ -41,6 +49,38 @@ export default function LeetCodeStats({ stats, profileUrl }) {
           <ArrowUpRight size={15} aria-hidden="true" />
           <span className="sr-only">(opens in a new tab)</span>
         </a>
+      </div>
+
+      <div className="-mt-4 mb-8 flex flex-wrap items-center justify-between gap-3">
+        <p className="flex items-center gap-2 text-xs text-muted" aria-live="polite">
+          <span
+            aria-hidden="true"
+            className={`h-1.5 w-1.5 rounded-full ${
+              status === "live" ? "bg-emerald-500" : status === "error" ? "bg-amber-500" : "bg-muted"
+            }`}
+          />
+          {status === "live" && updatedAt
+            ? `Live · updated ${new Date(updatedAt).toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit",
+              })}`
+            : status === "error"
+              ? "Live stats unavailable · showing last known values"
+              : "Fetching live LeetCode stats…"}
+        </p>
+        <button
+          type="button"
+          onClick={onRefresh}
+          disabled={status === "loading"}
+          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-subtle disabled:cursor-wait disabled:opacity-60"
+        >
+          <RefreshCw
+            size={13}
+            aria-hidden="true"
+            className={status === "loading" ? "animate-spin" : ""}
+          />
+          {status === "loading" ? "Updating" : "Refresh"}
+        </button>
       </div>
 
       <div className="grid items-center gap-10 md:grid-cols-[auto_1fr] md:gap-14">
@@ -100,19 +140,83 @@ export default function LeetCodeStats({ stats, profileUrl }) {
             ))}
           </ul>
 
-          <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
+          <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">
             <div className="flex flex-col-reverse bg-surface p-4">
               <dt className="mt-0.5 text-xs text-muted">Peak contest rating</dt>
               <dd className="text-2xl font-semibold tracking-tight text-fg">{stats.peakRating}</dd>
             </div>
             <div className="flex flex-col-reverse bg-surface p-4">
-              <dt className="mt-0.5 text-xs text-muted">Submissions in the past year</dt>
+              <dt className="mt-0.5 text-xs text-muted">Current contest rating</dt>
               <dd className="text-2xl font-semibold tracking-tight text-fg">
-                {stats.submissionsPastYear}
+                {stats.currentRating}
+              </dd>
+            </div>
+            <div className="flex flex-col-reverse bg-surface p-4">
+              <dt className="mt-0.5 text-xs text-muted">Accepted submissions</dt>
+              <dd className="text-2xl font-semibold tracking-tight text-fg">
+                {stats.acceptedSubmissions}
               </dd>
             </div>
           </dl>
         </div>
+      </div>
+
+      <div className="mt-10 border-t border-line pt-6">
+        <div className="mb-4 flex items-baseline justify-between gap-3">
+          <h4 className="text-sm font-semibold text-fg">LeetCode badges</h4>
+          <span className="text-xs text-muted">{badges.length} earned</span>
+        </div>
+        {badges.length > 0 ? (
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {badges.map((badge) => {
+              const isActive = activeBadge?.displayName === badge.displayName;
+              const badgeDate = badge.creationDate
+                ? new Date(badge.creationDate)
+                : null;
+
+              return (
+                <li
+                  key={badge.id}
+                  className="relative flex min-h-36 flex-col items-center justify-center rounded-xl border border-line bg-bg px-3 py-4 text-center"
+                >
+                  {isActive && (
+                    <span className="absolute right-2 top-2 rounded-full bg-accent/10 px-2 py-0.5 text-[10px] font-medium text-accent">
+                      Active
+                    </span>
+                  )}
+                  <img
+                    src={badge.icon}
+                    alt=""
+                    aria-hidden="true"
+                    width="64"
+                    height="64"
+                    loading="lazy"
+                    decoding="async"
+                    className="mb-2 h-14 w-14 object-contain"
+                  />
+                  <span className="text-xs font-medium leading-snug text-fg">
+                    {badge.displayName}
+                  </span>
+                  {badgeDate && Number.isFinite(badgeDate.getTime()) && (
+                    <time
+                      dateTime={badge.creationDate}
+                      className="mt-1.5 text-[10px] text-muted"
+                    >
+                      {badgeDate.toLocaleDateString([], {
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </time>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="rounded-xl border border-line bg-bg px-4 py-5 text-sm text-muted">
+            No LeetCode badges were returned for this profile.
+          </p>
+        )}
       </div>
     </Reveal>
   );

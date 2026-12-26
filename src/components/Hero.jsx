@@ -11,7 +11,7 @@ function Photo({ src, name }) {
     .join("");
 
   return (
-    <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl border border-line bg-subtle">
+    <div className="relative mx-auto aspect-[4/5] w-full max-w-[15rem] overflow-hidden rounded-3xl border border-line bg-subtle sm:max-w-[17rem] lg:max-w-[18rem]">
       {failed ? (
         <div
           role="img"
